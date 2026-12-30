@@ -1,0 +1,18 @@
+{
+  "name": "Haman Super Store & Pharmacy",
+  "short_name": "Haman Store",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7ec",
+  "theme_color": "#e85a37",
+  "description": "Browse Haman Super Store departments and send product enquiries on WhatsApp.",
+  "icons": [
+    {
+      "src": "./haman-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
