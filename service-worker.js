@@ -1,0 +1,5 @@
+const CACHE='haman-store-v3';
+const CORE=['./','./index.html','./haman-mark.svg','./manifest.webmanifest','./haman-storefront.webp','./supermarket-aisle.webp','./aisle-canned-goods.webp','./aisle-household.webp','./aisle-snacks.webp','./checkout-counter.webp','./cleaning-products.webp','./personal-care.webp','./shelves-food.webp','./shelves-household.webp','./shelves-provisions.webp'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'}))).catch(()=>{})).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(req,copy))}return response}).catch(()=>caches.match('./index.html'))))});
